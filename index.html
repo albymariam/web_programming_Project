@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartTrack Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="main-content">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">SmartTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="extracurricular.html">Extracurriculars</a></li>
+        </ul>
+        <button id="openModalBtn" class="add-task-btn">+ Add Task</button>
+    </nav>
+
+    <!-- COVER IMAGE -->
+    <section class="photo">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+        <div class="ph-text">
+            <h1>Stay Organized, Stay Ahead</h1>
+            <p>Track your tasks efficiently</p>
+        </div>
+    </section>
+
+    <!-- HEADER -->
+    <section class="page-header">
+        <h1>Dashboard</h1>
+        <p>Overview of your tasks</p>
+    </section>
+
+    <!-- CARDS -->
+    <section class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <p id="totalTasks">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Academic</h3>
+            <p id="academicCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Extracurricular</h3>
+            <p id="extraCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed</h3>
+            <p id="completedCount">0</p>
+        </div>
+
+        <div class="card overdue-card">
+            <h3>Overdue</h3>
+            <p id="overdueCount">0</p>
+        </div>
+
+    </section>
+
+    <!-- TABLE -->
+    <section class="table-section">
+        <h2 class="section-title">Upcoming Tasks</h2>
+        <div class="table-container">
+            <table id="dashboardTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Due</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Progress</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Task</h2>
+            <form id="taskForm">
+
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="category" value="academic" required>
+                        Academic
+                    </label>
+                    <label>
+                        <input type="radio" name="category" value="extra">
+                        Extracurricular
+                    </label>
+                </div>
+
+                <input type="text" id="taskName" placeholder="Task Name" required>
+                <input type="text" id="subject" placeholder="Subject">
+                <input type="date" id="dueDate" required>
+
+                <select id="priority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+
+                <select id="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+
+                <input type="number" id="progress" placeholder="Progress %" min="0" max="100">
+                <textarea id="description" placeholder="Description"></textarea>
+                <button type="submit">Save Task</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</div>
+
+</body>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <p>© 2026 SmartTrack | Built for Productivity</p>
+        <div class="footer-links">
+            <a href="index.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="extracurricular.html">Extracurriculars</a>
+        </div>
+    </div>
+</footer>
+</html>

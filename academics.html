@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Task Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="main-content">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">SmartTrack</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="academics.html" class="active">Academics</a></li>
+            <li><a href="extracurricular.html">Extracurriculars</a></li>
+        </ul>
+        <button id="openModalBtn" class="add-task-btn">+ Add Task</button>
+    </nav>
+
+    <!-- GRADIENT BANNER (replaces plain page-header) -->
+    <div class="gradient-banner">
+        <h1>Academic Tasks</h1>
+        <p>Manage assignments, projects, exams and deadlines</p>
+    </div>
+
+    <!-- FILTER SECTION -->
+    <section class="filter-section">
+
+        <input type="text" id="searchTask" placeholder="Search by Task Name">
+        <input type="text" id="searchSubject" placeholder="Search by Subject">
+
+        <select id="filterPriority">
+            <option value="">All Priorities</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <select id="filterStatus">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <select id="sortTasks">
+            <option value="">Sort By</option>
+            <option value="dueAsc">Due Date (Nearest)</option>
+            <option value="dueDesc">Due Date (Latest)</option>
+            <option value="priority">Priority</option>
+            <option value="progress">Progress</option>
+            <option value="newest">Newest</option>
+            <option value="az">A - Z</option>
+        </select>
+
+        <button id="clearFilters">Clear</button>
+
+    </section>
+
+    <!-- TASK TABLE -->
+    <section class="table-section">
+        <div class="table-container">
+            <table id="taskTableBody">
+                <thead>
+                    <tr>
+                        <th>Task Name</th>
+                        <th>Subject</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Progress</th>
+                        <th>Description</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Task</h2>
+            <form id="taskForm">
+
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="category" value="academic" required>
+                        Academic
+                    </label>
+                    <label>
+                        <input type="radio" name="category" value="extra">
+                        Extra-Curricular
+                    </label>
+                </div>
+
+                <input type="text" id="taskName" placeholder="Task Name" required>
+                <input type="text" id="subject" placeholder="Subject" required>
+                <input type="date" id="dueDate" required>
+
+                <select id="priority" required>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <select id="status" required>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <input type="number" id="progress" placeholder="Progress %" min="0" max="100">
+                <textarea id="description" placeholder="Task Description"></textarea>
+                <button type="submit">Save Task</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p>© 2026 SmartTrack | Built for Productivity</p>
+        <div class="footer-links">
+            <a href="index.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="extracurricular.html">Extracurriculars</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
